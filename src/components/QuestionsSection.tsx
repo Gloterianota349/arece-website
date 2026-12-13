@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import { MessageCircle, Send, Loader2, RotateCcw, Leaf } from 'lucide-react';
 
 type Message = { role: 'user' | 'assistant'; content: string };
-const suggestions = ['Quais ingredientes são informados no site?', 'O site explica como aplicar o Arecê?', 'Como a Arecê cuida da sustentabilidade?'];
+const suggestions = ['Quais são os ingredientes do Arecê?', 'Como aplicar o Arecê?', 'Como a Arecê cuida da sustentabilidade?'];
 
 export default function QuestionsSection() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -74,7 +74,7 @@ export default function QuestionsSection() {
       <div className="text-center mb-10">
         <span className="inline-flex gap-2 items-center text-accent font-semibold uppercase tracking-wider text-sm"><MessageCircle size={18} /> Vamos conversar</span>
         <h2 id="questions-title" className="text-3xl md:text-5xl font-display text-primary mt-3 mb-4">Suas dúvidas sobre Arecê</h2>
-        <p className="text-foreground/70 max-w-2xl mx-auto">Ingredientes, modo de uso e sustentabilidade: pergunte ao nosso assistente de IA, que responde com base nas informações deste site.</p>
+        <p className="text-foreground/70 max-w-2xl mx-auto">Ingredientes, modo de uso e sustentabilidade: pergunte ao nosso assistente de IA.</p>
       </div>
       <div className="bg-background rounded-3xl border border-primary/15 shadow-lg overflow-hidden">
         <div className="flex items-center justify-between gap-3 px-5 md:px-8 py-5 border-b border-border bg-primary/5">

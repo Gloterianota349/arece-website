@@ -34,8 +34,8 @@ const Footer = () => {
             <h4 className="font-display text-lg mb-4">Contato</h4>
             <div className="space-y-3">
               <a className="flex items-center gap-2 text-primary-foreground/70 hover:text-accent transition-colors" href="mailto:arece.cosmeticos@gmail.com">
-                <Mail size={18} />
-                arece.cosmeticos@gmail.com
+                <Mail size={18} className="shrink-0" />
+                <span className="min-w-0 break-all">arece.cosmeticos@gmail.com</span>
               </a>
               <a className="flex items-center gap-2 text-primary-foreground/70 hover:text-accent transition-colors" href="https://instagram.com/arece_cosmeticos" target="_blank" rel="noopener noreferrer">
                 <Instagram size={18} />
