@@ -5,8 +5,8 @@ sources=[]
 for name,anchor,title in [('HeroSection','inicio','Apresentação'),('ProductSection','produto','Produto'),('DifferentialsSection','diferenciais','Diferenciais'),('MissionSection','missao','Nossos pilares')]:
     text=Path(f'src/components/{name}.tsx').read_text()
     excerpts=[]
-    for match in re.finditer(r'<(?:p|h[234]|strong|span)\b[^>]*>(.*?)</(?:p|h[234]|strong|span)>',text,re.S):
-        value=re.sub(r'<[^>]+>','',match[1])
+    for match in re.finditer(r'<(p|h[234]|span)\b[^>]*>(.*?)</\1>',text,re.S):
+        value=re.sub(r'<[^>]+>','',match[2])
         value=value.replace('&nbsp;',' ').strip()
         if '{' not in value:
             excerpts.append(re.sub(r'\s+',' ',value))

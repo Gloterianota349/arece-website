@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { MessageCircle, Send, Loader2, RotateCcw, Leaf } from 'lucide-react';
-import { questionSchema } from '../../supabase/functions/arece-questions/validation';
 
 type Message = { role: 'user' | 'assistant'; content: string };
 const suggestions = ['Quais ingredientes são informados no site?', 'O site explica como aplicar o Arecê?', 'Como a Arecê cuida da sustentabilidade?'];
@@ -18,7 +17,7 @@ export default function QuestionsSection() {
     if (busy.current) return;
     const text = value.trim();
     const history: Message[] = [...messages, { role: 'user', content: text }];
-    if (!questionSchema.safeParse({ messages: history }).success) {
+    if (!text || text.length > 1000 || history.reduce((sum, message) => sum + message.content.length, 0) > 100000) {
       setError('Escreva uma pergunta de até 1.000 caracteres. Se a conversa estiver muito longa, inicie uma nova.');
       return;
     }
@@ -70,7 +69,7 @@ export default function QuestionsSection() {
     } finally { busy.current = false; setLoading(false); }
   }
 
-  return <section id="duvidas" aria-labelledby="questions-title" className="py-24 bg-muted/30">
+  return <section id="duvidas" aria-labelledby="questions-title" className="py-24 bg-muted/30 scroll-mt-24">
     <div className="container mx-auto px-4 max-w-4xl">
       <div className="text-center mb-10">
         <span className="inline-flex gap-2 items-center text-accent font-semibold uppercase tracking-wider text-sm"><MessageCircle size={18} /> Vamos conversar</span>

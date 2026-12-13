@@ -6,6 +6,7 @@ import DifferentialsSection from "@/components/DifferentialsSection";
 import MissionSection from "@/components/MissionSection";
 import TeamSection from "@/components/TeamSection";
 import Footer from "@/components/Footer";
+import QuestionsSection from "@/components/QuestionsSection";
 
 const Index = () => {
   return (
@@ -26,6 +27,7 @@ const Index = () => {
           <ProductSection />
           <DifferentialsSection />
           <MissionSection />
+          <QuestionsSection />
           <TeamSection />
         </main>
         <Footer />

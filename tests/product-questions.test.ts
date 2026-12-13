@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { questionSchema } from '../../supabase/functions/arece-questions/validation';
+import { questionSchema } from '../supabase/functions/arece-questions/validation';
 describe('Visitor product questions', () => {
   it('accepts public product questions and full conversation history', () => {
     expect(questionSchema.safeParse({ messages: [{ role: 'user', content: 'Qual a embalagem?' }, { role: 'assistant', content: 'Papel kraft.' }, { role: 'user', content: 'E a sustentabilidade?' }] }).success).toBe(true);
