@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-/** One-time entrance effects, leaving layout and hover transforms untouched. */
+/** Repeat entrance effects on every viewport entry without changing layout. */
 export function useScrollReveal() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -30,15 +30,10 @@ export function useScrollReveal() {
     });
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          (entry.target as HTMLElement).dataset.revealed = 'true';
-          observer.unobserve(entry.target);
-        }
+        (entry.target as HTMLElement).dataset.revealed = String(entry.isIntersecting);
       });
     }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
-    elements.forEach(element => {
-      if (element.dataset.revealed !== 'true') observer.observe(element);
-    });
+    elements.forEach(element => observer.observe(element));
     const showAll = () => {
       if (preference.matches) {
         elements.forEach(element => { element.dataset.revealed = 'true'; });
