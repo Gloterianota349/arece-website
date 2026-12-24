@@ -106,6 +106,31 @@
 }
 
 @layer utilities {
+  [data-reveal] {
+    --reveal-x: 0px;
+    --reveal-y: 24px;
+    opacity: 0;
+    translate: var(--reveal-x) var(--reveal-y);
+    transition: opacity 650ms ease, translate 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal="down"] { --reveal-y: -32px; }
+  [data-reveal="left"] { --reveal-x: -32px; --reveal-y: 0px; }
+  [data-reveal="right"] { --reveal-x: 32px; --reveal-y: 0px; }
+  [data-revealed="true"], [data-reveal]:focus-within {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1;
+      translate: none;
+      transition: none;
+    }
+  }
+
   .text-balance {
     text-wrap: balance;
   }

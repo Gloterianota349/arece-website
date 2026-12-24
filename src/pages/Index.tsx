@@ -7,8 +7,10 @@ import MissionSection from "@/components/MissionSection";
 import TeamSection from "@/components/TeamSection";
 import Footer from "@/components/Footer";
 import QuestionsSection from "@/components/QuestionsSection";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const Index = () => {
+  const scrollRevealRef = useScrollReveal();
   return (
     <>
       <Helmet>
@@ -20,7 +22,7 @@ const Index = () => {
         <meta name="keywords" content="perfume natural, repelente natural, óleo de copaíba, proteção mosquitos, dengue, sustentável" />
       </Helmet>
       
-      <div className="min-h-screen">
+      <div ref={scrollRevealRef} className="min-h-screen overflow-x-clip">
         <Header />
         <main>
           <HeroSection />
