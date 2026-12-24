@@ -35,11 +35,11 @@ const MissionSection = () => {
   ];
 
   return (
-    <section id="missao" className="py-24">
+    <section id="missao" className="py-20 md:py-24 paper-surface">
       <div className="container mx-auto px-4">
         {/* Mission, Vision */}
         <div className="grid md:grid-cols-2 gap-8 mb-20">
-          <div className="bg-gradient-to-br from-primary to-primary/80 text-primary-foreground p-8 md:p-12 rounded-3xl">
+          <div data-scroll-entry="left" className="bg-gradient-to-br from-primary to-primary/80 text-primary-foreground p-8 md:p-12 rounded-3xl">
             <div className="w-14 h-14 bg-accent rounded-2xl flex items-center justify-center mb-6">
               <Target className="w-7 h-7 text-accent-foreground" />
             </div>
@@ -53,7 +53,7 @@ const MissionSection = () => {
             </p>
           </div>
 
-          <div className="bg-gradient-to-br from-accent to-accent/80 text-accent-foreground p-8 md:p-12 rounded-3xl">
+          <div data-scroll-entry="right" className="bg-gradient-to-br from-accent to-accent/80 text-accent-foreground p-8 md:p-12 rounded-3xl">
             <div className="w-14 h-14 bg-primary-foreground rounded-2xl flex items-center justify-center mb-6">
               <Eye className="w-7 h-7 text-primary" />
             </div>
@@ -67,11 +67,11 @@ const MissionSection = () => {
         </div>
 
         {/* Values */}
-        <div className="text-center mb-12">
+        <div data-scroll-entry="up" className="text-center mb-12">
           <span className="text-accent font-semibold uppercase tracking-wider text-sm">
             O que nos guia
           </span>
-          <h2 className="text-4xl md:text-5xl font-display text-primary mt-2 mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display text-primary mt-2 mb-4">
             Nossos Valores
           </h2>
         </div>
@@ -80,7 +80,8 @@ const MissionSection = () => {
           {values.map((value, index) => (
             <div 
               key={index}
-              className="group p-6 bg-muted/50 rounded-2xl border border-border hover:border-accent/50 transition-all hover:shadow-lg"
+              data-scroll-entry={index % 2 ? "right" : "left"}
+              className="group tactile-card p-6 bg-muted/50 rounded-2xl border border-border hover:border-accent/50 transition-all"
             >
               <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors">
                 <value.icon className="w-6 h-6 text-primary group-hover:text-accent transition-colors" />
@@ -92,7 +93,7 @@ const MissionSection = () => {
         </div>
 
         {/* Sustainability Badge */}
-        <div className="mt-16 p-8 bg-gradient-to-r from-muted to-muted/50 rounded-3xl text-center">
+        <div data-scroll-entry="up" className="mt-16 p-8 bg-gradient-to-r from-muted to-muted/50 rounded-3xl text-center">
           <h3 className="text-xl font-display text-primary mb-4">
             Alinhados com os Objetivos de Desenvolvimento Sustentável
           </h3>

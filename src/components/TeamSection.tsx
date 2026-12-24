@@ -33,13 +33,13 @@ const TeamSection = () => {
   ];
 
   return (
-    <section id="equipe" className="py-24 bg-muted/30">
+    <section id="equipe" className="py-20 md:py-24 bg-muted/30 paper-surface">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
+        <div data-scroll-entry="up" className="text-center mb-12 md:mb-16">
           <span className="text-accent font-semibold uppercase tracking-wider text-sm">
             Quem faz acontecer
           </span>
-          <h2 className="text-4xl md:text-5xl font-display text-primary mt-2 mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display text-primary mt-2 mb-4">
             Nossa Equipe
           </h2>
           <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
@@ -52,10 +52,10 @@ const TeamSection = () => {
           {team.map((member, index) => (
             <div 
               key={index}
+              data-scroll-entry="up"
               className="group text-center w-full sm:w-[260px]"
             >
-              <div className="relative mb-6 mx-auto w-48 h-48">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary to-accent rounded-full opacity-20 group-hover:opacity-30 transition-opacity -z-10" />
+              <div className="relative mb-6 mx-auto w-48 h-48 team-portrait">
                 <img 
                   src={member.image} 
                   alt={member.name}

@@ -135,3 +135,83 @@
     text-wrap: balance;
   }
 }
+
+@layer components {
+  /* A static paper-like pattern lives behind content, never above it. */
+  .paper-surface {
+    background-image: radial-gradient(hsl(var(--primary) / 0.045) 0.6px, transparent 0.6px);
+    background-size: 5px 5px;
+  }
+
+  .product-frame {
+    border: 1px solid hsl(var(--primary) / 0.12);
+    border-radius: 2rem;
+    box-shadow: 0 16px 40px -20px hsl(var(--primary) / 0.3);
+  }
+  .product-frame-arch { border-radius: 32% 32% 2rem 2rem / 18% 18% 2rem 2rem; }
+  .product-halo { opacity: 0.65; pointer-events: none; }
+
+  .organic-divider {
+    position: absolute;
+    inset-inline: 0;
+    width: 100%;
+    height: 48px;
+    pointer-events: none;
+  }
+  .organic-divider-top { top: -1px; fill: hsl(var(--muted) / 0.3); background: hsl(var(--background)); }
+  .organic-divider-bottom { bottom: -1px; fill: hsl(var(--background)); }
+  /* Paint the top cutout in the exact composite color of the product surface. */
+  .organic-divider-top { background: transparent; fill: color-mix(in srgb, hsl(var(--muted)) 30%, hsl(var(--background))); }
+
+  .differentials-grid { display: grid; gap: 1.25rem; }
+  .differential-card { display: flex; flex-direction: column; justify-content: center; }
+  .differential-featured { background: hsl(var(--primary-foreground) / 0.14); }
+  .differential-protection { border-color: hsl(var(--accent) / 0.65); }
+  .differential-protection h3 { font-size: 1.5rem; }
+
+  .team-portrait { padding: 3px; background: linear-gradient(135deg, hsl(var(--primary) / 0.65), hsl(var(--accent) / 0.65)); border-radius: 50%; }
+  .team-portrait img { box-shadow: 0 12px 28px -14px hsl(var(--primary) / 0.35); }
+
+  .reading-progress {
+    --reading-progress: 0;
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 3px;
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+    transform: scaleX(var(--reading-progress));
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  @media (min-width: 768px) {
+    .differentials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .differential-featured { grid-column: span 2; }
+  }
+  @media (min-width: 1024px) {
+    .differentials-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .differential-featured { grid-column: auto; grid-row: span 2; padding: 2.5rem; }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .tactile-card { transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease, background-color 250ms ease; }
+    .tactile-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -18px hsl(var(--foreground) / 0.3); }
+  }
+  @supports (animation-timeline: view()) {
+    @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+      .product-halo {
+        animation: halo-drift linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+    }
+  }
+  @keyframes halo-drift { from { transform: translateY(-14px); } to { transform: translateY(14px); } }
+}
+
+@layer base {
+  main > section:not(#duvidas) { scroll-margin-top: 6rem; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 4px;
+  }
+  footer a:focus-visible, #diferenciais a:focus-visible { outline-color: hsl(var(--primary-foreground)); }
+}

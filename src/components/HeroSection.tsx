@@ -1,7 +1,7 @@
 import { ArrowDown } from "lucide-react";
 import logo from "@/assets/logo.png";
 const HeroSection = () => {
-  return <section id="inicio" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+  return <section id="inicio" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20 paper-surface">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-20 left-10 w-64 h-64 bg-primary rounded-full blur-3xl" />
@@ -12,7 +12,7 @@ const HeroSection = () => {
         <div className="max-w-4xl mx-auto">
           <img alt="Arecê" className="w-32 h-32 mx-auto mb-8 animate-scale-in" src="/lovable-uploads/b6c8f37d-00e0-4b5d-8afe-08224e7a2630.png" />
           
-          <h1 className="text-7xl md:text-7xl font-mon-cheri text-primary mb-4 animate-fade-in">
+          <h1 className="text-6xl sm:text-7xl font-mon-cheri text-primary mb-4 animate-fade-in">
             Arecê
           </h1>
           
