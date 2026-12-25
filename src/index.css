@@ -158,10 +158,8 @@
     height: 48px;
     pointer-events: none;
   }
-  .organic-divider-top { top: -1px; fill: hsl(var(--muted) / 0.3); background: hsl(var(--background)); }
+  .organic-divider-top { top: -1px; fill: color-mix(in srgb, hsl(var(--muted)) 30%, hsl(var(--background))); }
   .organic-divider-bottom { bottom: -1px; fill: hsl(var(--background)); }
-  /* Paint the top cutout in the exact composite color of the product surface. */
-  .organic-divider-top { background: transparent; fill: color-mix(in srgb, hsl(var(--muted)) 30%, hsl(var(--background))); }
 
   .differentials-grid { display: grid; gap: 1.25rem; }
   .differential-card { display: flex; flex-direction: column; justify-content: center; }

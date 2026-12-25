@@ -49,7 +49,7 @@ const DifferentialsSection = () => {
         </div>
 
         {/* Why Choose Section */}
-        <div data-scroll-entry="up" className="bg-accent/20 rounded-3xl p-8 md:p-12 border border-accent/30">
+        <div className="bg-accent/20 rounded-3xl p-8 md:p-12 border border-accent/30">
           <h3 className="text-3xl sm:text-4xl font-display text-center mb-8 text-primary-foreground">
             Por que escolher Arecê?
           </h3>
